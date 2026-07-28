@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="Trace Protocol 게임 제작 과정 포트폴리오">
+  <title>게임 제작 과정 | Trace Protocol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="포트폴리오 첫 화면으로 이동"><span>TRACE</span><b>PROTOCOL</b><small>GAME QA PORTFOLIO</small></a>
+    <button class="menu-button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="주요 메뉴"><a data-page="index.html" href="index.html">개요</a><a data-page="development.html" href="development.html">게임 제작</a><a data-page="team.html" href="team.html">팀 프로젝트</a><a data-page="qa.html" href="qa.html">게임 QA</a></nav>
+  </header>
+
+  <main>
+    <section class="page-hero section-shell">
+      <p class="eyebrow"><span class="pulse"></span> 01 / GAME PRODUCTION</p>
+      <div class="page-title"><h1>아이디어에서<br><span>최종 빌드까지</span></h1><strong class="page-number">01</strong></div>
+      <p>발표자료의 개발 프로세스 6단계를 기준으로, 기획 초안이 실제 기능과 검증 항목으로 변한 과정을 정리했습니다.</p>
+    </section>
+
+    <section class="development-section section-block">
+      <div class="section-shell">
+        <div class="section-heading reveal"><p class="eyebrow">DEVELOPMENT PROCESS</p><h2>게임은 이렇게<br><span>구체화됐습니다</span></h2><p>처음부터 모든 기능을 확정한 것이 아니라, 핵심 루프를 먼저 확인한 뒤 필요한 시스템을 단계적으로 붙였습니다.</p></div>
+        <div class="process-rail reveal" aria-label="게임 제작 6단계"><article class="process-card"><span>01</span><i>IDEA</i><h3>아이디어 도출</h3><p>AI vs Hacker<br>Replay 기반 발상</p></article><article class="process-card"><span>02</span><i>PLAN</i><h3>기획</h3><p>공격·수비 루프<br>11스테이지 구조</p></article><article class="process-card"><span>03</span><i>ROLE</i><h3>역할 분담</h3><p>Hacker / Replay / AI<br>Stage / UI</p></article><article class="process-card featured"><span>04</span><i>BUILD</i><h3>개발</h3><p>기능 구현과<br>모듈 통합</p></article><article class="process-card"><span>05</span><i>TEST</i><h3>테스트</h3><p>플레이테스트·이슈 추적<br>리플레이 디버깅</p></article><article class="process-card"><span>06</span><i>RELEASE</i><h3>최종 빌드</h3><p>피드백 반영과<br>완성도 점검</p></article></div>
+
+        <div class="evolution-grid"><article class="evolution-panel reveal"><div class="panel-label">BEFORE / 기획 초안</div><h3>“내가 움직인 기록을<br>다음에 내가 막는다.”</h3><ul class="check-list"><li>공격 턴에서 해커를 직접 조작</li><li>이전 공격 행동을 그대로 재생</li><li>11스테이지 엔딩 이후 무한모드</li></ul></article><div class="evolution-arrow reveal delay-1" aria-hidden="true">→</div><article class="evolution-panel changed reveal delay-2"><div class="panel-label">AFTER / 개발 중 구체화</div><h3>플레이 기록을<br>테스트 시나리오로 사용</h3><ul class="check-list"><li>함정별 판정·비용·회전·이월 로직 추가</li><li>수비 목표와 실패 원인 표시</li><li>보상과 모드 확장으로 반복 동기 강화</li></ul></article></div>
+
+        <div class="loop-board reveal" aria-label="Trace Protocol의 실제 게임 루프"><div class="loop-title"><span>CORE LOOP</span><b>행동이 곧 다음 테스트 데이터가 된다</b></div><div class="loop-steps"><div><strong>01</strong><h3>ATTACK</h3><p>해커가 데이터 코어까지 이동</p></div><b class="loop-arrow">→</b><div><strong>02</strong><h3>RECORD</h3><p>이동 경로와 행동을 저장</p></div><b class="loop-arrow">→</b><div><strong>03</strong><h3>DEFENSE</h3><p>AI가 경로에 함정을 배치</p></div><b class="loop-arrow">→</b><div><strong>04</strong><h3>VERIFY</h3><p>리플레이로 목표 판정 확인</p></div></div></div>
+
+        <div class="production-notes"><article class="note-card reveal"><span class="note-index">SYS.01</span><h3>리플레이 저장 문제</h3><p>플레이어 행동 데이터가 저장·불러오기 되지 않아 리플레이가 재생되지 않는 문제를 확인했습니다. 콘솔 로그와 반복 플레이로 저장 시점과 데이터 흐름을 점검했습니다.</p><div class="chips"><span>데이터 흐름</span><span>디버깅</span></div></article><article class="note-card reveal delay-1"><span class="note-index">SYS.02</span><h3>함정 시스템 구체화</h3><p>함정 생성·배치·비용·회전·충돌·다음 스테이지 이월을 분리해 관리하면서, AI 수비가 단순 배치가 아니라 판정 가능한 시스템이 되도록 확장했습니다.</p><div class="chips"><span>Trap System</span><span>Hitbox</span></div></article><article class="note-card reveal delay-2"><span class="note-index">SYS.03</span><h3>피드백을 기능으로 전환</h3><p>플레이테스트에서 나온 혼란 지점을 목표 체크리스트·실패 원인·힌트·모드 구조 개선으로 연결했습니다. 감상에 그치지 않고 변경 항목으로 추적했습니다.</p><div class="chips"><span>Playtest</span><span>Issue Tracking</span></div></article></div>
+
+        <div class="home-role reveal"><div><span class="card-number">NEXT / TEAM PROJECT</span><h2>기능을 나눈 뒤,<br>어떻게 연결했는가</h2><p>다음 페이지에서는 5인 팀의 역할 분담과 Git 협업, 일정 관리에서 배운 점을 정리합니다.</p></div><a class="button primary" href="team.html">팀 프로젝트 보기 →</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="section-shell"><span>TRACE PROTOCOL</span><span>GAME QA PORTFOLIO · 2026</span></div></footer>
+</body>
+</html>

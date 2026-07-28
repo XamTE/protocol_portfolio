@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="Trace Protocol 게임 제작 과정, 팀 프로젝트 경험, 게임 QA 포트폴리오">
+  <title>Trace Protocol | Game QA Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="포트폴리오 첫 화면으로 이동"><span>TRACE</span><b>PROTOCOL</b><small>GAME QA PORTFOLIO</small></a>
+    <button class="menu-button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a data-page="index.html" href="index.html">개요</a>
+      <a data-page="development.html" href="development.html">게임 제작</a>
+      <a data-page="team.html" href="team.html">팀 프로젝트</a>
+      <a data-page="qa.html" href="qa.html">게임 QA</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="pulse"></span> TEAM PROJECT / 2 WEEKS / 2026</p>
+        <h1>플레이어의 흔적을<br><em>검증 가능한 전략</em>으로.</h1>
+        <p class="hero-text">Trace Protocol은 한 명의 플레이어가 해커와 AI 수비 시스템을 번갈아 맡는 리플레이 기반 2D 픽셀 플랫폼 퍼즐 게임입니다. 공격에서 남긴 행동이 다음 수비의 테스트 데이터가 됩니다.</p>
+        <div class="hero-actions"><a class="button primary" href="https://protocol-team.github.io/protocol/" target="_blank" rel="noopener noreferrer">게임 플레이 <span>↗</span></a><a class="button ghost" href="development.html">게임 제작 보기 <span>→</span></a><a class="button ghost" href="qa.html">QA 결과 보기</a></div>
+        <div class="hero-meta" aria-label="프로젝트 기본 정보"><span><b>5</b>인 팀</span><span><b>6</b>개 제작 단계</span><span><b>2</b>가지 플레이 역할</span></div>
+      </div>
+      <div class="hero-visual reveal delay-1" aria-label="공격 기록에서 수비 리플레이로 이어지는 게임 구조">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="core-card"><span class="core-label">LIVE TRACE / 01</span><strong>REPLAY<br><i>DEFENSE</i></strong><div class="signal"><span></span><span></span><span></span><span></span><span></span></div><small>ATTACK → RECORD → PLACE TRAPS → VERIFY</small></div>
+        <span class="float-tag tag-a">ATTACK TURN</span><span class="float-tag tag-b">AI DEFENSE</span><span class="float-tag tag-c">QA LOG_07</span>
+      </div>
+    </section>
+
+    <section class="section-shell overview section-block">
+      <div class="section-heading reveal"><p class="eyebrow">01 / PROJECT OVERVIEW</p><h2>처음 기획은 단순했다.<br><span>내 행동을 다시 막아보는 것</span></h2><p>기획 초안의 핵심 아이디어를 유지하면서, 실제 제작 과정에서 함정·목표·보상·모드 구조를 확장했습니다.</p></div>
+      <div class="concept-grid"><article class="concept-card reveal"><div class="card-top"><span class="card-number">INITIAL CONCEPT</span><span class="card-status">기획 초안</span></div><h3>AI vs Hacker</h3><p>미래 사회를 배경으로, 플레이어가 해커가 되어 데이터를 탈취하고 이후에는 AI가 되어 그 해커를 막는 구조를 구상했습니다.</p><div class="mini-flow"><span>해커 조작</span><b>→</b><span>행동 기록</span><b>→</b><span>AI 방어</span></div></article><article class="concept-card accent reveal delay-1"><div class="card-top"><span class="card-number">DEVELOPED FORM</span><span class="card-status">개발 중 확장</span></div><h3>Replay-based 2D Puzzle</h3><p>공격 경로를 리플레이 데이터로 저장하고, 수비 턴에는 함정 예산과 필수 목표를 기준으로 경로를 분석하도록 구체화했습니다.</p><div class="mini-flow"><span>경로 저장</span><b>→</b><span>함정 배치</span><b>→</b><span>판정 검증</span></div></article></div>
+      <div class="stats reveal"><div><strong>5</strong><span>프로젝트 팀원</span></div><div><strong>2주</strong><span>제작 기간</span></div><div><strong>6</strong><span>개발 프로세스 단계</span></div><div><strong>2</strong><span>공격·수비 역할</span></div></div>
+    </section>
+
+    <section class="section-shell portfolio-map section-block">
+      <div class="section-heading reveal"><p class="eyebrow">02 / PORTFOLIO MAP</p><h2>세 가지 관점으로<br><span>프로젝트를 나눠 봅니다</span></h2><p>게임을 어떻게 만들었는지, 팀에서 어떻게 협업했는지, QA 관점으로 무엇을 검증했는지를 각각 확인할 수 있습니다.</p></div>
+      <div class="route-grid">
+        <a class="route-card reveal" href="development.html"><span class="route-index">01 / PRODUCTION</span><h3>게임 제작 과정</h3><p>아이디어 도출부터 기획·역할 분담·개발·테스트·최종 빌드까지, 발표자료의 6단계를 따라 게임의 발전 과정을 정리했습니다.</p><b>제작 과정 열기 <i>→</i></b></a>
+        <a class="route-card violet reveal delay-1" href="team.html"><span class="route-index">02 / TEAMWORK</span><h3>팀 프로젝트 경험</h3><p>5인 팀의 역할 분담, 내 담당인 AI 수비·함정 시스템, Git 협업과 시간 관리에서 배운 점을 정리했습니다.</p><b>팀 경험 열기 <i>→</i></b></a>
+        <a class="route-card lime reveal delay-2" href="qa.html"><span class="route-index">03 / QUALITY ASSURANCE</span><h3>게임 QA 검증</h3><p>공격 경로·리플레이·함정 판정·수비 목표·보상 전환을 위험 기반으로 나누고, 테스트 상태와 결함 근거를 기록했습니다.</p><b>QA 내용 열기 <i>→</i></b></a>
+      </div>
+    </section>
+
+    <section class="section-shell production-preview section-block">
+      <div class="preview-line reveal"><span>CORE LOOP</span><div><b>ATTACK</b><i>→</i><b>RECORD</b><i>→</i><b>DEFENSE</b><i>→</i><b>VERIFY</b></div><a href="development.html">상세 보기</a></div>
+      <div class="home-role reveal"><div><span class="card-number">MY ROLE</span><h2>AI 수비와 함정 시스템을 맡았습니다.</h2><p>함정 예산·배치·회전·충돌 판정과 AI 방어 흐름을 주 담당했고, 일정과 작업량에 맞춰 다른 기능 작업과 통합도 지원했습니다.</p></div><a class="button ghost" href="team.html">역할과 협업 보기 →</a></div>
+    </section>
+
+    <section class="closing section-shell reveal"><p class="eyebrow">END OF TRACE</p><h2>만든 과정까지 기록하고,<br><em>다시 검증했습니다.</em></h2><p>게임 제작·팀 협업·QA 검증을 분리해, 내가 무엇을 맡았고 무엇을 배웠는지 한 흐름으로 정리했습니다.</p><a class="button primary" href="development.html">포트폴리오 시작하기 →</a></section>
+  </main>
+  <footer><div class="section-shell"><span>TRACE PROTOCOL</span><span>GAME QA PORTFOLIO · 2026</span></div></footer>
+</body>
+</html>
