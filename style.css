@@ -64,15 +64,26 @@ code { color: var(--yellow); font: .9em "Space Grotesk", monospace; }
   position: sticky;
   top: 0;
   z-index: 20;
+  isolation: isolate;
   height: 76px;
   width: min(var(--max), calc(100% - 48px));
   margin-inline: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  z-index: -1;
+  width: 100vw;
+  transform: translateX(-50%);
   border-bottom: 1px solid rgba(87, 133, 169, .16);
   background: rgba(8, 17, 31, .82);
   backdrop-filter: blur(16px);
+  pointer-events: none;
 }
 .brand { display: inline-flex; flex-direction: column; gap: 1px; color: var(--text); text-decoration: none; letter-spacing: .12em; line-height: 1.02; }
 .brand span { color: var(--cyan); font: 700 .76rem/1 "Space Grotesk", sans-serif; }
@@ -85,7 +96,37 @@ code { color: var(--yellow); font: .9em "Space Grotesk", monospace; }
 .nav a:hover::after, .nav a.active::after { transform: scaleX(1); transform-origin: left; }
 .menu-button { display: none; border: 0; background: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
 main { overflow: clip; }
-.hero { min-height: calc(100vh - 76px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 55px; padding: 84px 0 120px; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100vh - 76px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 55px;
+  padding: 84px 0 120px;
+}
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.hero::before {
+  z-index: -2;
+  background: url("assets/hero-cyber-city.png") center / cover no-repeat;
+  opacity: .38;
+}
+.hero::after {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(5, 11, 20, .93) 0%, rgba(5, 11, 20, .7) 44%, rgba(5, 11, 20, .34) 100%),
+    linear-gradient(180deg, rgba(8, 17, 31, .2) 0%, rgba(8, 17, 31, .08) 62%, var(--bg) 100%);
+}
 .eyebrow { margin: 0 0 19px; color: var(--cyan); font: 600 .68rem/1.2 "Space Grotesk", sans-serif; letter-spacing: .16em; }
 .pulse { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 5px rgba(53, 213, 255, .12); animation: blink 1.7s infinite; }
 .hero h1, .section-heading h2, .closing h2 { margin: 0; font-weight: 900; letter-spacing: -.075em; line-height: 1.1; }
