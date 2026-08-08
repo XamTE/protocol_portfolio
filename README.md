@@ -1,14 +1,21 @@
-# Trace Protocol 웹 포트폴리오
+# Trace Protocol 포트폴리오
 
-`index.html`을 열면 포트폴리오 개요가 표시됩니다.
+Trace Protocol 게임 QA 포트폴리오 정적 사이트입니다.
 
-## 페이지 구성
+## 파일 구성
 
-- `index.html` — 프로젝트 개요와 세부 페이지 안내
-- `development.html` — 게임 제작 과정과 기획 변화
-- `team.html` — 5인 팀 역할, 개인 기여, 협업에서 배운 점
-- `qa.html` — 테스트 범위, 상태 기준, 테스트 케이스, 결함과 회고
-- `style.css` — 공용 디자인과 반응형 레이아웃
-- `script.js` — 등장 애니메이션, 모바일 메뉴, QA 상태 필터
+- `index.html` — 프로젝트 개요와 포트폴리오 탐색 화면
+- `development.html` — 게임 제작 과정과 핵심 플레이 루프
+- `team.html` — 5인 팀 역할 분담과 개인 기여
+- `qa.html` — 테스트 전략, 케이스 필터, 결함 기록
+- `style.css` — 공통 브랜딩, 반응형 레이아웃, 컴포넌트 스타일
+- `script.js` — 모바일 메뉴, 페이지 활성 상태, 스크롤 등장 효과, QA 필터
+- `assets/hero-cyber-city.png` — 메인 히어로 이미지
 
-인터넷 연결이 없어도 페이지 본문은 열리지만, 제목용 글꼴은 연결 상태에 따라 기본 글꼴로 표시될 수 있습니다.
+## 실행
+
+별도 빌드 도구 없이 정적 파일로 실행할 수 있습니다. 프로젝트 폴더에서 아래 명령을 실행한 뒤 `http://localhost:8000`을 엽니다.
+
+```bash
+python -m http.server 8000
+```
