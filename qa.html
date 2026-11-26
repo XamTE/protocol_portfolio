@@ -1,34 +1,326 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0a090d"><meta name="description" content="Trace Protocol 게임 QA 검증"><title>게임 QA 검증 | Trace Protocol</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><script defer src="script.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a090d">
+  <meta name="description" content="프로토콜 수비 턴의 함정 판정, 2.0초 목표 실패 사례와 테스트 케이스 17건의 우선순위 및 당시 결과">
+  <title>수비 판정과 테스트 케이스 | 프로토콜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <header class="site-header"><a class="brand" href="index.html" aria-label="Trace Protocol 홈"><span class="brand-mark">T</span><span class="brand-copy"><strong>TRACE PROTOCOL</strong><small>GAME QA PORTFOLIO</small></span></a><button class="menu-button" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button><nav class="nav" aria-label="주요 메뉴"><a data-page="index.html" href="index.html">프로젝트 개요</a><a data-page="development.html" href="development.html">게임 제작</a><a data-page="team.html" href="team.html">팀 프로젝트</a><a data-page="qa.html" href="qa.html">게임 QA</a></nav></header>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="프로토콜 홈"><span class="brand-mark">P</span><span class="brand-copy"><strong>PROTOCOL</strong><small>GAME QA PORTFOLIO</small></span></a>
+    <button class="menu-button" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a data-page="index.html" href="index.html">프로젝트 개요</a>
+      <a data-page="development.html" href="development.html">게임 제작</a>
+      <a data-page="team.html" href="team.html">팀 프로젝트</a>
+      <a data-page="qa.html" href="qa.html" aria-current="page">게임 QA</a>
+    </nav>
+  </header>
   <main>
-    <section class="page-hero section-shell"><p class="eyebrow">03 / Game QA</p><div class="page-title"><h1>기능을 확인하는 순서가<br><span>판정 기준을 만듭니다.</span></h1><strong class="page-number">03</strong></div><p>개발 중 발견한 문제를 QA 관점에서 재구성했습니다. 테스트 대상, 위험도, 기대 결과, 실제 결과를 분리해 확인하고 증거가 남는 방식으로 기록했습니다.</p></section>
-    <section class="section-shell section-block">
-      <div class="section-heading reveal"><p class="eyebrow">Test strategy</p><h2>중요한 루프를 먼저 보고<br><span>위험부터 줄였습니다.</span></h2><p>공격 경로 기록, 리플레이, 판정·보상 전환을 핵심 검증 범위로 정의하고, 실패했을 때 플레이 경험이 크게 흔들리는 항목부터 우선순위를 부여했습니다.</p></div>
-      <div class="qa-metrics reveal"><div><strong>05</strong><span>핵심 검증 영역</span><small>기록 · 리플레이 · 판정 · 목표 · 보상</small></div><div><strong>07</strong><span>등록 결함·리스크</span><small>재현 조건과 영향도 포함</small></div><div><strong>05</strong><span>판정 상태 기준</span><small>Pass / Fail / Blocked / Not Run / N/A</small></div></div>
-      <div class="qa-scope-grid">
-        <article class="scope-card reveal"><span class="scope-label">Test target</span><h3>핵심 검증 범위</h3><ul class="check-list"><li>공격 경로 기록과 리플레이 재생</li><li>함정 배치·비용·충돌 판정</li><li>방어 목표 성공·실패 전환</li><li>보상 적용과 다음 라운드 상태</li></ul></article>
-        <article class="scope-card risk reveal delay-1"><span class="scope-label">Risk based</span><h3>우선순위 기준</h3><ul class="check-list"><li><b class="priority">P0</b> 핵심 루프·리플레이 결정</li><li><b class="priority">P0</b> 판정 충돌·목표 성공</li><li><b class="priority">P1</b> 보상·라운드 전환</li><li><b class="priority">P1</b> 모바일 핵심 조작</li></ul></article>
-        <article class="scope-card reveal delay-2"><span class="scope-label">Evidence</span><h3>남긴 증거</h3><ul class="check-list"><li>재현 절차와 기대·실제 결과</li><li>콘솔 로그·스크린샷·플레이 기록</li><li>수정 파일과 영향 범위</li><li>수정 후 재검증 계획</li></ul></article>
-      </div>
-      <div class="qa-layout"><aside class="qa-summary reveal"><div class="risk-ring"><span>QA<br>MAP</span></div><h3>상태 판정 기준</h3><ul class="status-legend"><li><b class="status pass">Pass</b> 기대 결과와 실제 결과가 일치</li><li><b class="status fail">Fail</b> 기대 결과와 실제 결과가 불일치</li><li><b class="status blocked">Blocked</b> 실행 조건이 없어 진행 불가</li><li><b class="status not-run">Not Run</b> 아직 테스트하지 않음</li><li><b class="status na">N/A</b> 해당 조건에 적용되지 않음</li></ul></aside>
-        <div class="case-panel reveal delay-1"><div class="filter-bar"><span>등록된 테스트 케이스</span><div><button class="filter active" data-filter="all" aria-pressed="true" type="button">전체</button><button class="filter" data-filter="Pass" aria-pressed="false" type="button">Pass</button><button class="filter" data-filter="Fail" aria-pressed="false" type="button">Fail</button><button class="filter" data-filter="Not Run" aria-pressed="false" type="button">Not Run</button></div></div><div class="case-list">
-          <article class="case" data-status="Pass"><div><b>TP-QA-001</b><span>공격 경로 기록 후 리플레이 재생</span></div><strong class="status pass">Pass</strong><p>동일한 공격 입력이 다음 방어 라운드에서 같은 경로로 재생되는지 확인</p></article>
-          <article class="case" data-status="Fail"><div><b>TP-QA-008</b><span>지정 목표 경계값 판정</span></div><strong class="status fail">Fail</strong><p>표시 시간과 내부 실수값 차이로 목표가 미완료 처리되는 문제 확인</p></article>
-          <article class="case" data-status="Fail"><div><b>TP-QA-017</b><span>명세와 구현 데이터 일치</span></div><strong class="status fail">Fail</strong><p>조작 시간과 판정 비용의 문서 기준이 실제 구현값과 다른 문제 확인</p></article>
-          <article class="case" data-status="Not Run"><div><b>TP-QA-013</b><span>수정 후 재검증</span></div><strong class="status not-run">Not Run</strong><p>수정 내용은 확인했으나 최종 환경에서 실행 증거가 부족해 보류</p></article>
-          <article class="case" data-status="Not Run"><div><b>TP-QA-014</b><span>모바일 가로·세로 조작</span></div><strong class="status not-run">Not Run</strong><p>기기별 실제 실행 증거가 부족해 별도 테스트가 필요</p></article>
-        </div></div></div>
-      <div class="defect-grid"><article class="defect-card reveal"><div class="defect-heading"><b>DEF-001</b><span>High</span></div><h3>목표 경계값이 실제 표시값과 다르게 판정</h3><p>UI에는 2.0초로 표시되지만 내부 실수값이 다르게 남아 목표가 미완료 처리되었습니다.</p><div class="defect-foot"><span>원인: 부동소수점 경계</span><span>조치: 허용 오차·엣지 케이스</span></div></article><article class="defect-card reveal delay-1"><div class="defect-heading"><b>DEF-003</b><span>Medium</span></div><h3>마지막 스테이지 상태가 다음 라운드에 남음</h3><p>숨김 처리와 초기화 순서가 엇갈려 이전 라운드의 상태가 다음 화면에 남는 문제를 확인했습니다.</p><div class="defect-foot"><span>원인: 상태 초기화 순서</span><span>조치: 전환 시점 보강</span></div></article><article class="defect-card reveal delay-2"><div class="defect-heading"><b>DEF-006</b><span>High</span></div><h3>모바일 판정 패널이 화면 밖으로 이탈</h3><p>고정 폭과 긴 조건 문구가 작은 화면에서 overflow를 만들었습니다. 반응형 조건을 추가 검증 대상으로 분류했습니다.</p><div class="defect-foot"><span>원인: 반응형 레이아웃</span><span>상태: 추가 검증 필요</span></div></article></div>
+    <section class="page-hero section-shell">
+      <p class="eyebrow">게임 QA · 2026년 7월 28일 기록</p>
+      <div class="page-title"><h1>함정과 <span>수비 판정</span></h1></div>
+      <p>프로토콜에서는 한 사람이 두 역할을 맡습니다. 해커로 코어를 탈취한 뒤, 수비 AI가 되어 방금 자신이 지나온 길에 함정을 놓습니다. 저는 함정의 배치와 발동 조건을 맡았고, 리플레이에서 쌓인 지연 시간이 실제 승패에 어떻게 반영되는지 확인했습니다.</p>
+      <div class="hero-actions"><a class="button primary" href="#boundary">2.0초 실패 사례</a><a class="button" href="#cases">테스트 케이스 17건</a></div>
     </section>
-    <section class="insight-section section-block"><div class="section-shell insight-grid"><div class="section-heading reveal"><p class="eyebrow">Retrospective</p><h2>구현보다 중요한 건<br><span>판정 기준과 소통이었습니다.</span></h2></div><div class="insight-quote reveal delay-1"><span>“</span><p>화면에 보이는 값과 실제 판정 값이 다를 수 있다는 사실을 확인했습니다. 정상 흐름만 보는 대신 경계값, 초기화, 환경 변화를 테스트 데이터로 만들어야 했습니다.</p></div><div class="insight-cards reveal"><article><small>01</small><h3>기획은 빠르게 검증</h3><p>초기 프로토타입에서 어긋난 부분을 빠르게 발견해야 개발 후반의 재작업을 줄일 수 있었습니다.</p></article><article><small>02</small><h3>전체 흐름으로 보기</h3><p>판정 시스템만 정상이어도 리플레이·목표·보상과 연결되지 않으면 게임은 작동하지 않습니다.</p></article><article><small>03</small><h3>QA는 기록에서 시작</h3><p>문제를 재현 조건과 기대 결과로 남겨야 팀이 같은 기준으로 수정하고 확인할 수 있었습니다.</p></article></div><div class="next-checks reveal"><span class="eyebrow">Next verification</span><div><b>01</b><span>리플레이 결정성 테스트</span><b>02</b><span>모바일 핵심 조작</span><b>03</b><span>무한 모드 추가 판정</span></div></div></div></section>
-    <section class="closing section-shell reveal"><p class="eyebrow">End of trace</p><h2>확인한 결과를<br><em>다음 리스크로 연결합니다.</em></h2><p>실제 실행 결과와 추가 검증 계획까지 남겨야 QA 포트폴리오가 완성됩니다.</p><a class="button primary" href="index.html">전체 개요로 돌아가기</a></section>
+
+    <section class="insight-section section-block" aria-labelledby="boundary">
+      <div class="section-shell insight-grid">
+        <div class="section-heading">
+          <p class="eyebrow">TP-QA-008 · 실패</p>
+          <h2 id="boundary">표시는 <span>2.0초</span>, 판정은 실패</h2>
+        </div>
+        <div class="insight-quote">
+          <p>감전패널 두 개를 연달아 밟자 목표 창에 지연 시간이 2.0초로 표시됐습니다. 그런데 수비는 실패했습니다. 내부에 쌓인 값은 <code>1.9999999999999998</code>초였습니다. 화면에서는 반올림됐지만 승패를 가르는 비교에서는 2초에 못 미쳤습니다.</p>
+        </div>
+        <div class="insight-cards">
+          <article><h3>플레이어가 본 결과</h3><p>목표와 표시값이 같아 보였습니다. 실패 화면의 표시만 보면 어떤 함정을 바꿔야 할지 알기 어렵습니다.</p></article>
+          <article><h3>수정된 판정식</h3><p>수정 코드에서는 누적 시간에 0.01초를 더한 뒤 목표와 비교합니다.</p><a href="https://github.com/Protocol-Team/protocol/blob/3b3ff59116be7522800f498cd206712addc64678/js/data.js#L578-L584">당시 판정 코드</a></article>
+          <article><h3>남은 재시험</h3><p>다른 필수 목표를 모두 채운 상태에서 지연만 1.98초, 1.99초, 2.00초로 바꿔 표시와 판정을 비교할 예정입니다. 수정 뒤 같은 조건으로 플레이한 결과는 기록에 없습니다.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" aria-labelledby="defects">
+      <div class="section-heading">
+        <h2 id="defects">함께 살핀 <span>수비 문제</span></h2>
+      </div>
+      <div class="defect-grid">
+        <article class="defect-card">
+          <h3>열린 방화벽이 길을 막음</h3>
+          <p>슬롯에 방화벽이 있다는 조건과 방화벽이 닫혔다는 조건이 섞여 있었습니다. 강화로 닫힌 동안만 차단하도록 수정했습니다. 열림·차단·해제 시점별 통과 결과는 다시 확인해야 합니다.</p>
+          <div class="defect-foot"><a href="#TP-QA-005">005 · 방화벽 상태별 판정</a></div>
+        </article>
+        <article class="defect-card">
+          <h3>프레임 속도에 따라 달라진 재생</h3>
+          <p>매 프레임 일정량씩 기록을 읽어 재생 속도에 차이가 났습니다. 수정 코드에서는 경과 시간을 누적해 경로를 읽습니다. 같은 기록을 반복했을 때의 위치 오차는 아직 측정하지 않았습니다.</p>
+          <div class="defect-foot"><a href="#TP-QA-009">009 · 프레임별 재현성</a><a href="https://github.com/Protocol-Team/protocol/blob/3b3ff59116be7522800f498cd206712addc64678/js/replay.js#L84-L106">재생 코드</a></div>
+        </article>
+        <article class="defect-card">
+          <h3>작은 화면에서 밀려난 함정 버튼</h3>
+          <p>긴 조건 문구 때문에 함정 버튼이 화면 밖으로 밀렸습니다. 버튼을 두 열로 배치하고 패널 안에서 스크롤하도록 바꿨습니다. 실제 기기의 가로·세로 조작 결과는 남아 있지 않습니다.</p>
+          <div class="defect-foot"><a href="#TP-QA-012">012 · 모바일 함정 조작</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" aria-labelledby="cases">
+      <div class="section-heading">
+        <h2 id="cases">테스트 케이스 <span>17건</span></h2>
+        <p>결과는 7월 28일 개발 기록을 기준으로 정리했습니다. 통과 3건, 실패 2건, 미실행 12건입니다. 각 항목을 펼치면 당시 어디까지 확인했는지 볼 수 있습니다.</p>
+      </div>
+      <div class="qa-layout">
+        <aside class="qa-summary">
+          <h3>무엇부터 확인할까?</h3>
+          <ul class="check-list">
+            <li><b class="priority">높음</b> 승패가 바뀌거나 다음 턴·모드 진입이 막힘. 여러 테스트의 기대값에 영향을 주는 명세도 포함.</li>
+            <li><b class="priority">보통</b> 특정 함정 조합, 보상 지속 시간, 대화창 전환 등 개별 조건에 영향.</li>
+            <li><b class="priority">낮음</b> 기본 웹 플레이를 유지하면서 따로 확인할 수 있는 부가 기능.</li>
+          </ul>
+          <p>우선순위는 다시 테스트할 순서입니다. 미실행에는 코드 수정만 확인하고 해당 절차를 끝까지 실행한 기록이 없는 경우도 포함했습니다.</p>
+          <details class="case-evidence">
+            <summary>상태 판정 기준</summary>
+            <ul class="status-legend">
+              <li><b>통과</b> · 기대한 동작과 확인한 결과가 일치함</li>
+              <li><b>실패</b> · 기대한 동작과 확인한 결과가 다름</li>
+              <li><b>미실행</b> · 해당 절차를 끝까지 확인한 기록이 없음</li>
+              <li><b>진행 불가</b> · 필요한 환경이나 선행 조건이 없어 실행이 막힘</li>
+              <li><b>해당 없음</b> · 해당 빌드나 환경에 적용되지 않는 조건</li>
+            </ul>
+          </details>
+        </aside>
+        <div class="case-panel">
+          <div class="filter-bar">
+            <span id="result-label">당시 결과</span>
+            <div role="group" aria-labelledby="result-label">
+              <button class="filter active" data-filter="all" aria-pressed="true" type="button">전체 17</button>
+              <button class="filter" data-filter="Pass" aria-pressed="false" type="button">통과 3</button>
+              <button class="filter" data-filter="Fail" aria-pressed="false" type="button">실패 2</button>
+              <button class="filter" data-filter="Not Run" aria-pressed="false" type="button">미실행 12</button>
+            </div>
+          </div>
+          <div class="case-list">
+            <article class="case" id="TP-QA-001" data-status="Pass">
+              <div class="case-heading"><b>TP-QA-001</b><h3>공격 기록을 수비 턴으로 넘기기</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 높음</span><strong class="status pass">통과</strong></div>
+              <p class="case-reason">수비할 경로를 받지 못하면 다음 턴을 시작할 수 없다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>클래식 모드에서 해커를 움직여 코어에 도달한 뒤 수비 준비 화면으로 넘어간다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>방금 남긴 공격 기록을 수비 턴에서 읽을 수 있다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>공격 기록이 다음 수비 턴으로 전달되는 흐름을 확인했다. 재생 경로의 정확도는 002·009번에서 다룬다.</dd></div>
+                </dl>
+              </details>
+            </article>
+            <article class="case" id="TP-QA-002" data-status="Not Run">
+              <div class="case-heading"><b>TP-QA-002</b><h3>직전 공격 경로 끝까지 재생</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 높음</span><strong class="status not-run">미실행</strong></div>
+              <p class="case-reason">경로가 달라지면 플레이어가 고른 함정 위치도 의미가 달라진다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>공격 기록이 있는 상태에서 수비 리플레이를 시작해 마지막 위치까지 재생한다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>고스트가 기록된 경로를 따라가고 종료 처리는 한 번만 일어난다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>재생과 함정 판정이 연결된 코드는 확인했다. 반복 재생 시 위치 오차와 종료 횟수는 측정하지 않았다.</dd></div>
+                </dl>
+              </details>
+            </article>
+            <article class="case" id="TP-QA-003" data-status="Pass">
+              <div class="case-heading"><b>TP-QA-003</b><h3>카메라 탐지 후 다음 함정 강화</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 보통</span><strong class="status pass">통과</strong></div>
+              <p class="case-reason">카메라와 후속 함정을 함께 배치한 경우에 영향을 준다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>카메라가 설치된 경로로 해커를 통과시키고 경보와 다음 함정 상태를 확인한다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>시야 안에서 해커를 탐지하면 경보가 울리고 다음 함정이 강화된다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>카메라 탐지 후 경보가 발생하고 다음 함정이 강화되는 순서를 시뮬레이션에서 확인했다.</dd></div>
+                </dl>
+              </details>
+            </article>
+            <article class="case" id="TP-QA-004" data-status="Not Run">
+              <div class="case-heading"><b>TP-QA-004</b><h3>함정 배치·회전·삭제와 예산</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 높음</span><strong class="status not-run">미실행</strong></div>
+              <p class="case-reason">잘못 차감되거나 환급되지 않으면 남은 예산으로 수비 계획을 실행할 수 없다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>빈 슬롯에 레이저를 배치하고 다시 눌러 회전한다. 삭제한 뒤 다른 함정을 선택한다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>배치 비용이 차감되고 삭제하면 환급된다. 방향은 선택대로 바뀌고 새 함정을 고르면 삭제 모드가 끝난다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>배치·개별 삭제·회전 기능의 반영을 확인했다. 기기별 입력 결과와 예산 변화는 함께 재확인해야 한다.</dd></div>
+                </dl>
+              </details>
+            </article>
+            <article class="case" id="TP-QA-005" data-status="Not Run">
+              <div class="case-heading"><b>TP-QA-005</b><h3>방화벽이 열릴 때와 닫힐 때의 통과 판정</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 높음</span><strong class="status not-run">미실행</strong></div>
+              <p class="case-reason">열린 방화벽이 길을 막으면 같은 경로에서도 수비 결과가 바뀐다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>열린 방화벽을 통과한 뒤 강화한다. 차단 중과 차단이 끝난 시점에 다시 통과한다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>열렸을 때는 통과하고, 강화로 닫힌 동안만 차단된다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>방화벽의 존재 여부와 강화 상태를 분리한 수정을 확인했다. 상태별 차단 시간은 재지 않았다.</dd></div>
+                </dl>
+              </details>
+            </article>
+            <article class="case" id="TP-QA-006" data-status="Not Run">
+              <div class="case-heading"><b>TP-QA-006</b><h3>감전·EMP 패널을 슬라이딩으로 통과</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 보통</span><strong class="status not-run">미실행</strong></div>
+              <p class="case-reason">특정 함정과 이동 동작을 조합할 때 효과가 달라진다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>같은 경로의 감전 또는 EMP 패널을 일반 이동과 슬라이딩으로 각각 통과한다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>일반 이동에서는 해당 패널의 감속·지연 또는 에너지 흡수가 적용되고, 슬라이딩 중에는 정해진 예외 규칙을 따른다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>감전패널의 감속 적용과 슬라이딩 예외를 점검한 기록이 있다. 조건별 수치 비교는 남아 있다.</dd></div>
+                </dl>
+              </details>
+            </article>
+            <article class="case" id="TP-QA-007" data-status="Not Run">
+              <div class="case-heading"><b>TP-QA-007</b><h3>필수 목표 하나만 미달했을 때의 승패</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 높음</span><strong class="status not-run">미실행</strong></div>
+              <p class="case-reason">미달한 목표를 성공으로 처리하면 스테이지를 잘못 통과한다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>필수 수비 목표가 여러 개인 스테이지에서 하나만 미달한 채 재생을 끝낸다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>수비 실패로 판정하고 어떤 목표에서 얼마가 부족했는지 보여준다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>목표 목록과 실패 진단 화면은 구현됐다. 모든 목표 조합의 판정은 확인하지 않았다.</dd></div>
+                </dl>
+              </details>
+            </article>
+            <article class="case" id="TP-QA-008" data-status="Fail">
+              <div class="case-heading"><b>TP-QA-008</b><h3>2.0초 지연 목표의 경계값</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 높음</span><strong class="status fail">실패</strong></div>
+              <p class="case-reason">성공 조건을 채웠다고 보이는 상황에서 수비에 실패한다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>지연 목표가 2초인 스테이지에서 감전패널 두 개를 순서대로 발동시키고 목표 표시와 종료 판정을 비교한다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>합산 과정의 미세한 오차로 목표 달성 여부가 바뀌지 않는다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>화면은 2.0초였지만 내부 누적값은 1.9999999999999998초였고 목표가 미완료로 남았다. 코드에 허용 오차를 적용한 뒤 같은 조건으로 재시험한 결과는 기록에 없다.</dd></div>
+                </dl>
+              </details>
+            </article>
+            <article class="case" id="TP-QA-009" data-status="Not Run">
+              <div class="case-heading"><b>TP-QA-009</b><h3>프레임 속도가 달라도 같은 리플레이 결과</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 높음</span><strong class="status not-run">미실행</strong></div>
+              <p class="case-reason">같은 입력 기록으로 기기마다 승패가 달라질 수 있다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>같은 공격 기록을 짧은 프레임 간격과 긴 프레임 간격으로 각각 재생한다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>프레임 간격이 달라져도 최종 위치가 허용 범위 안에 있고 목표 판정이 같다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>재생 기준을 경과 시간으로 바꿨다. 같은 기록 10회 재생과 최종 좌표 오차 측정은 계획으로 남아 있다.</dd></div>
+                </dl>
+              </details>
+            </article>
+            <article class="case" id="TP-QA-010" data-status="Pass">
+              <div class="case-heading"><b>TP-QA-010</b><h3>수비 실패 후 재도전 상태 보존</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 높음</span><strong class="status pass">통과</strong></div>
+              <p class="case-reason">재도전 때 배치가 사라지면 실패 원인을 보고 함정 하나만 바꿔 볼 수 없다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>예산을 남긴 채 수비에 실패한 뒤 결과 화면에서 재도전한다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>이전 배치·예산·실패 정보가 남아 원하는 함정을 고쳐 다시 시도할 수 있다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>실패한 배치와 남은 예산을 유지한 채 수비를 다시 준비하는 흐름을 확인했다.</dd></div>
+                </dl>
+              </details>
+            </article>
+            <article class="case" id="TP-QA-011" data-status="Not Run">
+              <div class="case-heading"><b>TP-QA-011</b><h3>보상이 적용되고 만료되는 턴</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 보통</span><strong class="status not-run">미실행</strong></div>
+              <p class="case-reason">효과가 한 턴 더 남으면 다음 공격이나 수비의 난이도가 바뀐다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>보상을 선택하고 적용 대상 턴과 그다음 턴의 능력치를 차례로 확인한다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>정해진 턴에만 효과가 적용되고 만료 뒤에는 기본값으로 돌아간다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>보상 선택·포기와 다음 턴 전환을 확인했다. 보상별 적용 대상과 만료 기준은 확정되지 않았다.</dd></div>
+                </dl>
+              </details>
+            </article>
+            <article class="case" id="TP-QA-012" data-status="Not Run">
+              <div class="case-heading"><b>TP-QA-012</b><h3>모바일 가로·세로에서 함정 조작</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 높음</span><strong class="status not-run">미실행</strong></div>
+              <p class="case-reason">버튼이 화면 밖에 있으면 모바일에서 수비를 진행할 수 없다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>가로와 세로에서 각각 목표 패널을 열고 함정 선택·배치·삭제 후 재생을 시작한다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>모든 버튼에 접근할 수 있고 긴 문구는 줄바꿈되며 한 번의 터치는 한 번만 처리된다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>함정 패널을 두 열로 배치하고 내부 스크롤을 추가했다. 실제 기기에서 두 방향을 모두 확인한 결과는 없다.</dd></div>
+                </dl>
+              </details>
+            </article>
+            <article class="case" id="TP-QA-013" data-status="Not Run">
+              <div class="case-heading"><b>TP-QA-013</b><h3>튜토리얼 대화 종료 후 화면 복귀</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 보통</span><strong class="status not-run">미실행</strong></div>
+              <p class="case-reason">닫힌 대사가 화면에 남으면 다음 조작을 가릴 수 있다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>튜토리얼 대사를 마지막까지 넘기고 스테이지가 끝날 때 대화창과 패널을 확인한다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>대화창이 숨겨지고 겹침 순서와 스크롤 영역이 현재 화면 상태에 맞는다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>대화창 숨김 스타일과 패널 높이를 수정했다. 종료 화면에서 다시 확인한 기록은 없다.</dd></div>
+                </dl>
+              </details>
+            </article>
+            <article class="case" id="TP-QA-014" data-status="Not Run">
+              <div class="case-heading"><b>TP-QA-014</b><h3>클래식 완료 후 다크 웹 모드 해금</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 높음</span><strong class="status not-run">미실행</strong></div>
+              <p class="case-reason">해금 내용이 저장되지 않으면 완료한 플레이어가 다음 모드에 들어갈 수 없다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>새 프로필에서 모드 목록을 확인한 뒤 클래식 11스테이지를 완료하고 로비에 다시 들어간다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>완료 전에는 다크 웹을 선택할 수 없고, 완료 후 다시 들어와도 선택할 수 있다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>모드 선택과 해금 구조의 구현을 확인했다. 완료 상태를 저장한 뒤 재진입하는 전체 과정은 미검증이다.</dd></div>
+                </dl>
+              </details>
+            </article>
+            <article class="case" id="TP-QA-015" data-status="Not Run">
+              <div class="case-heading"><b>TP-QA-015</b><h3>다크 웹 지도 이동과 다시 열기</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 높음</span><strong class="status not-run">미실행</strong></div>
+              <p class="case-reason">지도를 닫은 뒤 다시 열 수 없으면 다음 구역 진행이 막힌다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>지도 A에서 연결된 B·D와 연결되지 않은 지점을 선택해 보고, 지도를 닫았다가 다시 연다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>연결된 지점으로만 이동하며, 지도를 다시 열면 현재 위치와 강화 정보가 유지된다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>지도 버튼이 작동하지 않거나 닫은 뒤 진행이 멈춘 관찰 기록이 있다. 최종 버전에서 같은 절차는 다시 실행하지 않았다.</dd></div>
+                </dl>
+              </details>
+            </article>
+            <article class="case" id="TP-QA-016" data-status="Not Run">
+              <div class="case-heading"><b>TP-QA-016</b><h3>홈 화면 설치 실행과 주소창 표시</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 낮음</span><strong class="status not-run">미실행</strong></div>
+              <p class="case-reason">설치해서 여는 방식에 한정된다. 일반 웹 주소로도 게임에 진입할 수 있다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>설치를 지원하는 모바일 브라우저에서 일반 주소로 연 화면과 홈 화면에 설치해 연 화면을 비교한다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>브라우저 정책과 실행 방식에 맞게 주소창이 표시되고 게임이 열린다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>설치 설정 파일을 확인했다. 설치 후 실행 화면과 기기별 주소창은 확인하지 않았다.</dd></div>
+                </dl>
+              </details>
+            </article>
+            <article class="case" id="TP-QA-017" data-status="Fail">
+              <div class="case-heading"><b>TP-QA-017</b><h3>기획 문서·도움말·구현의 기준값 대조</h3></div>
+              <div class="case-meta"><span class="priority">우선순위 높음</span><strong class="status fail">실패</strong></div>
+              <p class="case-reason">기준값이 다르면 비용·효과·보상 테스트에서 같은 동작에 다른 판정을 내리게 된다.</p>
+              <details class="case-evidence"><summary>절차와 결과</summary>
+                <dl class="case-detail">
+                  <div><dt>조건·절차</dt><dd>조작키, 공격 시간, 방화벽 비용, 레이저 효과, 기록 주기, 보상 지속 시간을 당시 문서·도움말·구현과 비교한다.</dd></div>
+                  <div><dt>기대 결과</dt><dd>각 항목의 기준이 일치해 테스트에 쓸 기대값을 정할 수 있다.</dd></div>
+                  <div><dt>당시 기록</dt><dd>방화벽 비용은 문서에 3, 구현 데이터에 1로 기록됐다. 불일치는 확인했지만 어느 값이 기획 의도인지는 미확정이다.</dd></div>
+                </dl>
+              </details>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="closing section-shell">
+      <h2>다음 <em>재검증</em></h2>
+      <p>먼저 2초 경계에서 성공과 실패가 갈리는 지점을 다시 확인합니다. 그다음 같은 공격 기록을 프레임 간격을 바꿔 가며 10회 재생해 최종 좌표와 승패를 비교할 계획입니다. 모바일은 실제 기기에서 화면을 돌린 뒤 함정 배치부터 재생까지 확인할 예정입니다.</p>
+      <div class="hero-actions"><a class="button primary" href="index.html">프로젝트 개요</a><a class="button" href="https://protocol-team.github.io/protocol/">게임 플레이</a></div>
+    </section>
   </main>
-  <footer><div class="section-shell"><span>TRACE PROTOCOL</span><span>GAME QA PORTFOLIO · 2026</span></div></footer>
+  <footer><div class="section-shell"><span>PROTOCOL</span><span>GAME QA PORTFOLIO · 2026</span></div></footer>
 </body>
 </html>

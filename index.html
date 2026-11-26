@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a090d">
-  <meta name="description" content="Trace Protocol 게임 QA 포트폴리오">
-  <title>Trace Protocol | Game QA Portfolio</title>
+  <meta name="description" content="한 사람이 해커와 수비 AI를 번갈아 맡는 웹 퍼즐, 프로토콜의 함정 제작과 QA 기록입니다.">
+  <title>게임 QA 포트폴리오 | 프로토콜</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,9 +14,9 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Trace Protocol 홈">
-      <span class="brand-mark">T</span>
-      <span class="brand-copy"><strong>TRACE PROTOCOL</strong><small>GAME QA PORTFOLIO</small></span>
+    <a class="brand" href="index.html" aria-label="프로토콜 홈">
+      <span class="brand-mark">P</span>
+      <span class="brand-copy"><strong>PROTOCOL</strong><small>GAME QA PORTFOLIO</small></span>
     </a>
     <button class="menu-button" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
     <nav class="nav" aria-label="주요 메뉴">
@@ -30,72 +30,70 @@
   <main>
     <section class="hero section-shell">
       <div class="hero-copy reveal">
-        <p class="eyebrow">Team project / 2 weeks / 2026</p>
-        <h1>플레이어의 행동을<br><em>검증 가능한 흐름</em>으로.</h1>
-        <p class="hero-text">Trace Protocol은 5명의 기획·개발 팀이 만든 리플레이 기반 2D 퍼즐 게임입니다. 공격자의 경로를 기록하고, 그 기록을 방어 로직과 QA 데이터로 연결한 제작 과정을 정리했습니다.</p>
+        <p class="eyebrow">프로토콜 · 2D 리플레이 퍼즐</p>
+        <h1>내가 뚫은 길을<br><em>내가 막는 게임</em></h1>
+        <p class="hero-text">먼저 해커로 데이터 코어를 탈취합니다. 다음 턴에는 같은 플레이어가 수비 AI 역할을 맡아 방금 지나온 길에 직접 함정을 놓습니다. 저는 함정의 배치와 작동 조건을 맡았고, 리플레이에서 그 결과가 수비 목표에 반영되는지 확인했습니다.</p>
         <div class="hero-actions">
-          <a class="button primary" href="https://protocol-team.github.io/protocol/" target="_blank" rel="noopener noreferrer">게임 플레이</a>
-          <a class="button" href="development.html">제작 과정 보기</a>
+          <a class="button primary" href="qa.html#cases">테스트 케이스 보기</a>
+          <a class="button" href="https://protocol-team.github.io/protocol/">게임 플레이</a>
         </div>
         <div class="hero-meta" aria-label="프로젝트 기본 정보">
-          <span><b>05</b> 팀원</span><span><b>02</b> 제작 주</span><span><b>06</b> 제작 단계</span>
+          <span>2026년 6월 25일 ~ 8월 10일</span><span>웹 브라우저</span>
         </div>
       </div>
       <div class="hero-visual reveal delay-1">
         <div class="hero-frame">
-          <img src="assets/hero-cyber-city.png" alt="보라색 네온빛의 사이버펑크 도시">
-          <span class="frame-caption">REPLAY / DEFENSE</span>
+          <img src="assets/hero-cyber-city.png" alt="보라색과 파란색 네온이 켜진 미래 도시">
         </div>
       </div>
     </section>
 
     <section class="section-shell section-block">
       <div class="section-heading reveal">
-        <p class="eyebrow">01 / Project overview</p>
-        <h2>아이디어를 정리하고,<br><span>게임의 언어로 바꿨습니다.</span></h2>
-        <p>단순한 콘셉트에서 출발해 목표·보상·방어 시스템을 하나의 플레이 루프로 확장했습니다. 이 페이지에서는 그 의사결정의 기준과 결과를 빠르게 확인할 수 있습니다.</p>
+        <p class="eyebrow">플레이 방식</p>
+        <h2>해커의 경로와 <span>수비의 조건</span></h2>
       </div>
       <div class="concept-grid">
         <article class="concept-card reveal">
-          <div class="card-top"><span class="card-number">Initial concept</span><span class="card-status">기획 초안</span></div>
-          <h3>AI vs Hacker</h3>
-          <p>공격자가 남긴 행동 기록을 AI가 분석하고, 다음 라운드에서 방어 장치를 배치하는 대칭 구조를 설계했습니다.</p>
-          <div class="mini-flow"><span>공격 조작</span><b>→</b><span>행동 기록</span><b>→</b><span>AI 방어</span></div>
+          <span class="card-number">공격 턴</span>
+          <h3>내 움직임이 수비할 경로가 됩니다</h3>
+          <p>해커를 움직여 데이터 코어에 도달합니다. 게임은 이때 지나간 경로를 기록해 다음 수비 턴에서 재생합니다.</p>
         </article>
         <article class="concept-card accent reveal delay-1">
-          <div class="card-top"><span class="card-number">Developed form</span><span class="card-status">구현 결과</span></div>
-          <h3>Replay-based 2D Puzzle</h3>
-          <p>플레이어의 경로를 리플레이 데이터로 저장하고, 한정된 예산과 목표를 기준으로 다음 방어 경로를 검증하게 만들었습니다.</p>
-          <div class="mini-flow"><span>경로 저장</span><b>→</b><span>방어 배치</span><b>→</b><span>판정 검증</span></div>
+          <span class="card-number">수비 턴</span>
+          <h3>함정은 실제로 작동해야 합니다</h3>
+          <p>예산 안에서 함정의 종류와 위치를 고르고 리플레이를 시작합니다. 재생 도중 탐지 횟수나 지연 시간 등 해당 스테이지의 필수 목표를 모두 채워야 수비에 성공합니다.</p>
         </article>
-      </div>
-      <div class="stats reveal">
-        <div><strong>05</strong><span>프로젝트 팀원</span></div><div><strong>02</strong><span>제작 기간(주)</span></div><div><strong>06</strong><span>게임 제작 단계</span></div><div><strong>02</strong><span>핵심 시스템</span></div>
       </div>
     </section>
 
     <section class="portfolio-map section-block">
       <div class="section-shell">
         <div class="section-heading reveal">
-          <p class="eyebrow">02 / Portfolio map</p>
-          <h2>세 가지 관점으로<br><span>프로젝트를 읽습니다.</span></h2>
-          <p>만드는 과정, 함께 일한 방식, QA로 검증한 결과를 각각의 페이지에 담았습니다.</p>
+          <h2>제작과 <span>테스트 기록</span></h2>
         </div>
         <div class="route-grid">
-          <a class="route-card reveal" href="development.html"><span class="route-index">01 / Production</span><h3>게임 제작 과정</h3><p>아이디어부터 프로토타입, 시스템 구현, 발표까지 6단계로 정리한 개발 기록입니다.</p><b>제작 과정 열기 <i>↗</i></b></a>
-          <a class="route-card violet reveal delay-1" href="team.html"><span class="route-index">02 / Teamwork</span><h3>팀 프로젝트 경험</h3><p>5명의 역할 분담과 Git 협업, 일정 관리, 그리고 제가 맡은 AI·판정 시스템을 소개합니다.</p><b>팀 경험 열기 <i>↗</i></b></a>
-          <a class="route-card reveal delay-2" href="qa.html"><span class="route-index">03 / Quality assurance</span><h3>게임 QA 결과</h3><p>핵심 루프와 리플레이, 판정·보상 전환을 위험 기반 테스트로 검증한 기록입니다.</p><b>QA 결과 열기 <i>↗</i></b></a>
+          <a class="route-card violet reveal" href="qa.html">
+            <h3>게임 QA</h3>
+            <p>화면에는 지연 시간이 2.0초로 보이는데 목표가 미완료로 남았습니다. 당시 결과와 재검증할 항목을 확인할 수 있습니다.</p>
+            <b>테스트 케이스 보기 <i aria-hidden="true">↗</i></b>
+          </a>
+          <a class="route-card reveal delay-1" href="team.html">
+            <h3>팀 역할과 개인 기여</h3>
+            <p>팀원들은 해커 조작과 경로 재생을, 저는 수비 턴의 함정 배치와 비용·충돌 판정을 맡았습니다.</p>
+            <b>담당 작업 보기 <i aria-hidden="true">↗</i></b>
+          </a>
+          <a class="route-card reveal delay-2" href="development.html">
+            <h3>게임 제작 과정</h3>
+            <p>첫 2주 동안 공격과 수비를 모두 플레이할 수 있는 버전을 만들고, 이후 플레이 피드백을 받아 웹 버전을 보완했습니다.</p>
+            <b>개발 일정 보기 <i aria-hidden="true">↗</i></b>
+          </a>
         </div>
       </div>
     </section>
-
-    <section class="section-shell production-preview section-block">
-      <div class="preview-line reveal"><span>CORE LOOP</span><div><b>ATTACK</b><i>→</i><b>RECORD</b><i>→</i><b>DEFENSE</b><i>→</i><b>VERIFY</b></div><a href="development.html">상세 보기</a></div>
-      <div class="home-role reveal"><div><span class="card-number">My role</span><h2>AI 방어와 판정 시스템을 맡았습니다.</h2><p>판정 예산·배치·충돌 조건을 정의하고, 플레이 결과와 AI 방어 흐름이 자연스럽게 연결되도록 시스템을 설계했습니다.</p></div><a class="button" href="team.html">역할과 작업 보기</a></div>
-    </section>
-
-    <section class="closing section-shell reveal"><p class="eyebrow">End of trace</p><h2>만든 과정까지 기록하고,<br><em>다시 검증했습니다.</em></h2><p>게임 제작과 협업, QA 검증을 하나의 흐름으로 연결해 무엇을 만들었는지뿐 아니라 왜 그렇게 만들었는지도 보여줍니다.</p><a class="button primary" href="qa.html">QA 결과 확인하기</a></section>
   </main>
-  <footer><div class="section-shell"><span>TRACE PROTOCOL</span><span>GAME QA PORTFOLIO · 2026</span></div></footer>
+  <footer>
+    <div class="section-shell"><span>PROTOCOL</span><span>GAME QA PORTFOLIO · 2026</span></div>
+  </footer>
 </body>
 </html>
