@@ -50,9 +50,15 @@
 
     <section class="section-shell section-block" aria-labelledby="defects">
       <div class="section-heading">
-        <h2 id="defects">함께 살핀 <span>수비 문제</span></h2>
+        <h2 id="defects">함께 살핀 <span>함정·수비 문제</span></h2>
       </div>
       <div class="defect-grid">
+        <article class="defect-card" id="laser-hack">
+          <h3>공격 턴 · 해킹 중 같은 레이저에 두 번 피격</h3>
+          <p>레이저에 닿은 채 해킹을 시작하면 해커는 1초 동안 움직일 수 없습니다. 첫 피격 후 무적 시간은 0.55초여서, 해킹이 끝나기 전에 같은 레이저에 다시 맞았습니다. 해킹 시전 중에는 방화벽을 제외한 함정의 피격 판정을 건너뛰도록 수정했습니다.</p>
+          <p><strong>수정 전후 코드 재현</strong> · 같은 위치에서 해킹을 한 번 입력했습니다. 초당 30·60·120프레임 모두 시전 중 체력이 수정 전에는 <strong>3 → 2 → 1</strong>로 줄었고, 수정 후에는 <strong>3</strong>을 유지했습니다.</p>
+          <div class="defect-foot"><a href="https://github.com/Protocol-Team/protocol/pull/31">당시 수정 기록</a><a href="https://github.com/Protocol-Team/protocol/blob/2205e160b509f5031670dbef1a4cfb062bbf7f68/js/player.js#L719-L732">피격 판정 코드</a></div>
+        </article>
         <article class="defect-card">
           <h3>열린 방화벽이 길을 막음</h3>
           <p>슬롯에 방화벽이 있다는 조건과 방화벽이 닫혔다는 조건이 섞여 있었습니다. 강화로 닫힌 동안만 차단하도록 수정했습니다. 열림·차단·해제 시점별 통과 결과는 다시 확인해야 합니다.</p>
